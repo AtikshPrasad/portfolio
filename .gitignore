@@ -1,0 +1,21 @@
+node_modules
+.next
+.env*
+test-results
+playwright-report
+*.tsbuildinfo
+next-env.d.ts
+
+# static export and Cloudflare
+/out
+.wrangler
+
+# design-step recordings, 226 MB: kept on this Mac only
+/lab-shots
+.DS_Store
+
+# local working notes
+/AGENTS.md
+/CONTENT.md
+/DESIGN.md
+/concepts_brief.md
