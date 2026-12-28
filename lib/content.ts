@@ -82,7 +82,7 @@ export const resume = {
     ["Languages", "JavaScript, TypeScript, Python, Java (basic), C and C++ (basic)"],
     ["Frontend", "React, React Native, Expo, HTML, CSS"],
     ["Backend", "Node.js, Express.js, REST APIs"],
-    ["Database", "MySQL, SQL"],
+    ["Database", "PostgreSQL, MySQL, SQL"],
     ["Tools", "Git, GitHub, GitHub Actions, Postman"],
     ["Concepts", "Full-stack development, database design, authentication, RBAC, CI/CD, API integration"],
   ],
