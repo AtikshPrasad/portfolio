@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -34,4 +35,9 @@ test("going to the CV plays the page transition", async ({ page }) => {
 
 test("the design lab is not public in production", async ({ page }) => {
   expect((await page.goto("/design-lab/16"))!.status()).toBe(404);
+});
+
+test("every public file is in git, so the live site gets it too", () => {
+  const ignored = execSync("git ls-files --others --ignored --exclude-standard public", { encoding: "utf8" });
+  expect(ignored.split("\n").filter((f) => f && !f.endsWith(".DS_Store"))).toEqual([]);
 });
