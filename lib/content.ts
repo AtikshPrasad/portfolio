@@ -74,7 +74,7 @@ export const cases: Case[] = [
   },
 ];
 
-// The CV page (/resume) mirrors public/resume.pdf, plus BVConnect, Global Trade Exchange and Finance Tracker (not in the PDF yet). No phone number or home city, on purpose.
+// The CV page (/resume) and public/resume.pdf (made from scripts/cv.html) list the same things; change both. No phone number or home city, on purpose.
 export const resume = {
   summary: "Computer Science undergraduate focused on full-stack and mobile application development. Experienced in building production-ready applications from architecture to deployment through startup internships and independent projects. Skilled in React Native, React, Node.js, Express.js, MySQL, API integration, and developing scalable user-focused software solutions.",
   skills: [

@@ -13,7 +13,9 @@ test("the CV page renders, passes axe in both themes, and offers the PDF", async
   }
   const pdf = page.getByRole("link", { name: /Download PDF/ });
   await expect(pdf).toHaveAttribute("download", /\.pdf$/);
-  expect((await request.get((await pdf.getAttribute("href"))!)).headers()["content-type"]).toContain("pdf");
+  const file = await request.get((await pdf.getAttribute("href"))!);
+  expect(file.headers()["content-type"]).toContain("pdf");
+  expect((await file.body()).toString("latin1")).toMatch(/\/Count 1\b/); // one page
   // censored on purpose: no phone number on the page
   expect(await page.locator("main").innerText()).not.toMatch(/\+?\d[\d\s-]{9,}\d/);
 });
