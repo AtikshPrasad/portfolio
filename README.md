@@ -4,6 +4,8 @@
 
 **I build websites for small businesses and launch apps for startups.**
 
+### [atiksh-prasad.pages.dev →](https://atiksh-prasad.pages.dev)
+
 ![Next.js](https://img.shields.io/badge/Next.js_16-000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-20232a?logo=react&logoColor=61dafb)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
@@ -46,7 +48,7 @@ One idea runs through the site: **the type does the moving.**
 | Motion | Motion, View Transitions, Web Animations API |
 | Type | Mona Sans, Geist, Geist Mono |
 | Tests | Playwright at 390, 768 and 1440 px, with axe accessibility checks |
-| Hosting | Set up for Cloudflare Pages, with security headers |
+| Hosting | Cloudflare Pages, deployed on every push, with security headers |
 
 ## Run it
 
