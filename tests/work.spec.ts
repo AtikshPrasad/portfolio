@@ -21,6 +21,12 @@ test("the live demo loads only when asked", async ({ page }) => {
   await expect(page.locator("iframe")).toHaveAttribute("src", "/demos/orbit/index.html");
 });
 
+test("BVConnect links to both store pages", async ({ page }) => {
+  await page.goto("/work/bvconnect");
+  await expect(page.getByRole("link", { name: "App Store" })).toHaveAttribute("href", "https://apps.apple.com/app/id6843599298");
+  await expect(page.getByRole("link", { name: "Google Play" })).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.brandvistaconsulting.bvconnect");
+});
+
 test("an unknown project is a 404", async ({ page }) => {
   expect((await page.goto("/work/not-a-project"))!.status()).toBe(404);
 });

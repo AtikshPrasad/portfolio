@@ -27,6 +27,14 @@ function Facts({ c }: { c: Case }) {
           <dd className={k === "Status" ? "text-fg" : "text-fg-2"}>{k === "Status" && <span aria-hidden className="mr-2 inline-block size-1.5 -translate-y-0.5 rounded-full bg-ok" />}{v}</dd>
         </div>
       ))}
+      {c.links && (
+        <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-b border-line py-3">
+          <dt className="font-mono text-xs leading-6 text-muted">Get it</dt>
+          <dd className="flex flex-wrap gap-x-5">
+            {c.links.map((l) => <a key={l.href} href={l.href} className="text-fg underline decoration-accent decoration-2 underline-offset-4 hover:decoration-current">{l.label}</a>)}
+          </dd>
+        </div>
+      )}
     </dl>
   );
 }

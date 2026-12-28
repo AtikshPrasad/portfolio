@@ -53,6 +53,7 @@ export const cases: Case[] = [
     problem: "Keep the people met at business events connected: registration, schedules, meeting requests and direct messages in one app.",
     built: "Email one-time-code sign-in, organiser approvals, and reporting and blocking tools, with automated API tests.",
     screens: ["/work/bvconnect-events.jpg", "/work/bvconnect-agenda.jpg"],
+    links: [{ href: "https://apps.apple.com/app/id6843599298", label: "App Store" }, { href: "https://play.google.com/store/apps/details?id=com.brandvistaconsulting.bvconnect", label: "Google Play" }],
   },
   {
     slug: "global-trade-exchange", name: "Global Trade Exchange", kind: "Web app",
