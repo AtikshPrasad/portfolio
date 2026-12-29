@@ -6,3 +6,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000
+
+# The PDF and the demos are copies or samples: search engines should list the real pages instead.
+/resume.pdf
+  Link: <https://atiksh-prasad.pages.dev/resume>; rel="canonical"
+/demos/*
+  X-Robots-Tag: noindex

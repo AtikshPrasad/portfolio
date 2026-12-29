@@ -5,8 +5,9 @@ import { Cursor } from "@/components/site/cursor";
 import { Footer } from "@/components/site/footer";
 import { links } from "@/components/site/about";
 import { me, resume } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "CV, Atiksh Prasad", description: resume.summary };
+export const metadata: Metadata = pageMeta("/resume", "CV of Atiksh Prasad, full-stack and mobile developer", "Experience, projects and skills of Atiksh Prasad, a Computer Science student at VIT Bhopal who builds React Native and Node.js apps. PDF available.", "cv", "CV of Atiksh Prasad");
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (

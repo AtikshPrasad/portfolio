@@ -39,13 +39,15 @@ export const layers = [
 
 // Step 12: case-study pages. Only facts from CONTENT.md; fields with nothing to say are left out.
 export type Case = {
-  slug: string; name: string; line: string; kind: "Mobile app" | "Web app"; status?: string;
+  slug: string; title: string; description: string; name: string; line: string; kind: "Mobile app" | "Web app"; status?: string;
   role: string; stack: string[]; problem?: string; built: string; note?: string;
   cover?: string; screens?: string[]; demo?: string; links?: { href: string; label: string }[];
 };
 export const cases: Case[] = [
   {
-    slug: "bvconnect", name: "BVConnect", kind: "Mobile app",
+    slug: "bvconnect", title: "BVConnect: event networking app | Atiksh Prasad",
+    description: "How I built BVConnect, an event networking app and its backend, live on the App Store and Google Play. React Native, Express and PostgreSQL.",
+    name: "BVConnect", kind: "Mobile app",
     line: "An event networking app and its backend, built for Brand Vista, a consulting company",
     status: "Live on the App Store and Google Play",
     role: "Developer: mobile app and backend",
@@ -56,7 +58,9 @@ export const cases: Case[] = [
     links: [{ href: "https://apps.apple.com/app/id6843599298", label: "App Store" }, { href: "https://play.google.com/store/apps/details?id=com.brandvistaconsulting.bvconnect", label: "Google Play" }],
   },
   {
-    slug: "global-trade-exchange", name: "Global Trade Exchange", kind: "Web app",
+    slug: "global-trade-exchange", title: "Global Trade Exchange: B2B marketplace | Atiksh Prasad",
+    description: "How I built a B2B import and export marketplace with sealed bidding, trust scores and route costing. Node.js, PostgreSQL and Zod, with a live demo.",
+    name: "Global Trade Exchange", kind: "Web app",
     line: "A B2B import and export marketplace connecting India with five African and South Asian markets",
     role: "Developer: web app and backend",
     stack: ["Node.js", "Express 5", "PostgreSQL", "Zod", "HTML, CSS and JavaScript"],
@@ -66,7 +70,9 @@ export const cases: Case[] = [
     cover: "/work/global-trade-exchange-cover.jpg", demo: "/demos/global-trade-exchange/index.html",
   },
   {
-    slug: "orbit", name: "Orbit", kind: "Mobile app",
+    slug: "orbit", title: "Orbit: student productivity app | Atiksh Prasad",
+    description: "How I designed and built Orbit, a student app for schedules, tasks and focus sessions, on my own. React Native, Expo and TypeScript, with a live demo.",
+    name: "Orbit", kind: "Mobile app",
     line: "A student productivity app: academic scheduling, tasks and focused work sessions",
     role: "Sole developer: product architecture, frontend and user experience design",
     stack: ["React Native", "Expo", "TypeScript"],
