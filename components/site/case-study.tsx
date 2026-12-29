@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { TitleMorph } from "./title-morph";
 import { cases, type Case } from "@/lib/content";
+import { webp } from "@/lib/webp";
 import { DemoFrame } from "./demo-frame";
 import { Label, Primary } from "./home";
 import { ThemeSwitch } from "./theme-switch";
@@ -11,7 +12,7 @@ export type CaseLayout = "doc" | "split" | "demo";
 export function Bar() {
   return (
     <div className="flex items-center justify-between gap-4 text-sm text-fg-2">
-      <Link href="/" className="underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-current">← Atiksh Prasad</Link>
+      <Link href="/" className="py-1 underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-current">← Atiksh Prasad</Link>
       <ThemeSwitch style="circle" />
     </div>
   );
@@ -31,7 +32,7 @@ function Facts({ c }: { c: Case }) {
         <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-b border-line py-3">
           <dt className="font-mono text-xs leading-6 text-muted">Get it</dt>
           <dd className="flex flex-wrap gap-x-5">
-            {c.links.map((l) => <a key={l.href} href={l.href} className="text-fg underline decoration-accent decoration-2 underline-offset-4 hover:decoration-current">{l.label}</a>)}
+            {c.links.map((l) => <a key={l.href} href={l.href} className="py-0.5 text-fg underline decoration-accent decoration-2 underline-offset-4 hover:decoration-current">{l.label}</a>)}
           </dd>
         </div>
       )}
@@ -54,7 +55,7 @@ function Media({ c }: { c: Case }) {
       {c.demo && <DemoFrame src={c.demo} name={c.name} kind={c.kind} poster={c.cover} />}
       {c.screens && (
         <div className="grid grid-cols-2 gap-4">
-          {c.screens.map((s, i) => <Image key={s} src={s} alt={`${c.name} screen ${i + 1}: ${i === 0 ? "the events list" : "an event's schedule"}`} width={1320} height={2868} sizes="(min-width: 1024px) 400px, 50vw" className="rounded-2xl border border-line" />)}
+          {c.screens.map((s, i) => <img key={s} {...webp(s, [660, 1320])} sizes="(min-width: 1024px) 400px, 50vw" alt={`${c.name} screen ${i + 1}: ${i === 0 ? "the events list" : "an event's schedule"}`} width={1320} height={2868} loading="lazy" className="h-auto w-full rounded-2xl border border-line" />)}
         </div>
       )}
       {c.cover && !c.demo && <Image src={c.cover} alt="" width={1920} height={1080} className="rounded-xl border border-line" />}

@@ -5,12 +5,13 @@ import { BackToTop } from "./back-to-top";
 
 export type FooterKind = "line" | "signoff" | "wordmark";
 
-const ext = "text-fg-2 underline decoration-[var(--line-strong)] underline-offset-4 transition-colors hover:text-fg hover:decoration-current";
+const ext = "-mx-1 px-1 py-1 text-fg-2 underline decoration-[var(--line-strong)] underline-offset-4 transition-colors hover:text-fg hover:decoration-current";
 function Links() {
   return (
     <>
       {links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className={ext}>{l.label}<span className="sr-only"> (opens in a new tab)</span></a>)}
       <Link href={me.cv} className={ext}>CV</Link>
+      <Link href="/privacy" className={ext}>Privacy</Link>
     </>
   );
 }

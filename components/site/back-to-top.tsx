@@ -24,7 +24,7 @@ export function BackToTop() {
     raf = requestAnimationFrame(step);
   };
   return (
-    <a href="#top" onClick={go} className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-fg">
+    <a href="#top" onClick={go} className="group inline-flex items-center gap-1.5 py-1 font-mono text-xs text-muted transition-colors hover:text-fg">
       Back to top
       <span aria-hidden className="transition-transform duration-200 group-hover:-translate-y-0.5" style={{ transitionTimingFunction: "cubic-bezier(0.23,1,0.32,1)" }}>↑</span>
     </a>

@@ -66,3 +66,11 @@ test("a wrong address shows the site's own 404 page", async ({ page }) => {
   await page.getByRole("link", { name: "Orbit" }).click();
   await expect(page).toHaveURL(/\/work\/orbit$/);
 });
+
+test("llms.txt sums up the site from the same content", async ({ request }) => {
+  const res = await request.get("/llms.txt");
+  expect(res.headers()["content-type"]).toContain("text/plain");
+  const txt = await res.text();
+  expect(txt).toContain("# Atiksh Prasad");
+  for (const path of ["/work/bvconnect", "/work/global-trade-exchange", "/work/orbit", "/resume"]) expect(txt).toContain(`(${site}${path})`);
+});

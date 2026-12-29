@@ -35,8 +35,8 @@ export default function Resume() {
         <p className="mt-6 max-w-[65ch] text-lg text-fg-2">{resume.summary}</p>
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
           <a href={me.cvPdf} download="Atiksh-Prasad-CV.pdf" className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 font-medium text-bg transition-[opacity,transform,font-weight] duration-150 hover:opacity-90 active:scale-[0.97] active:font-semibold">Download PDF <span aria-hidden>↓</span></a>
-          <a href={`mailto:${me.email}`} className="text-fg-2 underline decoration-[var(--line-strong)] underline-offset-4 hover:text-fg hover:decoration-current">{me.email}</a>
-          {links.map((l) => <a key={l.label} href={l.href} className="text-fg-2 underline decoration-[var(--line-strong)] underline-offset-4 hover:text-fg hover:decoration-current">{l.label}</a>)}
+          <a href={`mailto:${me.email}`} className="py-1 text-fg-2 underline decoration-[var(--line-strong)] underline-offset-4 hover:text-fg hover:decoration-current">{me.email}</a>
+          {links.map((l) => <a key={l.label} href={l.href} className="py-1 text-fg-2 underline decoration-[var(--line-strong)] underline-offset-4 hover:text-fg hover:decoration-current">{l.label}</a>)}
         </div>
 
         <div className="mt-16">

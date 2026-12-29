@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Mona_Sans } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@/components/site/analytics";
 import { PageTransition } from "@/components/site/title-morph";
 import { site } from "@/lib/seo";
 
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
-      <body className="bg-bg text-fg"><PageTransition />{children}</body>
+      <body className="bg-bg text-fg"><PageTransition />{children}<Analytics /></body>
     </html>
   );
 }

@@ -31,7 +31,7 @@ export function TopRow({ extra }: { extra?: React.ReactNode }) {
       <span>{me.role}</span>
       <span className="flex items-center gap-5">
         {extra}
-        <Link href={me.cv} className="underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-current">CV</Link>
+        <Link href={me.cv} className="-mx-1 px-1 py-1 underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-current">CV</Link>
         <span className="hidden items-center gap-2 sm:flex"><span className="size-2 rounded-full bg-ok" />Available</span>
         <ThemeSwitch style="circle" />
       </span>

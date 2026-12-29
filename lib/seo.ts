@@ -22,6 +22,7 @@ export const pages: { path: string; updated: string }[] = [
   { path: "/", updated: "2026-12-29" },
   { path: "/resume", updated: "2026-12-29" },
   ...cases.map((c) => ({ path: `/work/${c.slug}`, updated: "2026-12-29" })),
+  { path: "/privacy", updated: "2026-12-29" },
 ];
 export const sitemapEntries = pages.map((p) => ({ url: abs(p.path), lastModified: p.updated }));
 
