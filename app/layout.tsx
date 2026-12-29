@@ -12,6 +12,7 @@ const code = Geist_Mono({ subsets: ["latin"], variable: "--font-code" });
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: "Atiksh Prasad",
+  verification: { google: "2wzKfgvpkcuDZFnTVKlYJBy3009mHT9dKysl5oqVnuk" }, // Search Console ownership: removing it loses access
 };
 
 // Before first paint: the saved theme, else the device setting; and whether the home intro plays (first visit in this tab, desktop-size screens only: on phones it hid the largest text and pushed LCP past 2.5 s).
