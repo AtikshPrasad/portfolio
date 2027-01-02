@@ -52,7 +52,7 @@ export function ThemeSwitch({ style = "instant" }: { style?: SwitchStyle }) {
       type="button"
       onClick={flip}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className="grid size-8 place-items-center rounded-full border border-line text-fg-2 transition-colors duration-200 hover:text-fg"
+      className="tap grid size-8 place-items-center rounded-full border border-line text-fg-2 transition-colors duration-200 hover:text-fg"
     >
       <svg viewBox="0 0 24 24" className="size-4 transition-transform duration-300 ease-out" style={{ transform: `rotate(${dark ? 0 : 180}deg)` }} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
         {dark ? (

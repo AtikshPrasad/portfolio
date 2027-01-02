@@ -5,6 +5,7 @@ export const me = {
   school: "CSE, VIT Bhopal",
   status: "Open to internships and freelance work",
   email: "prasadatiksh@gmail.com",
+  whatsapp: "", // business number with country code, e.g. 91 then the 10 digits. Public once set; while empty, every WhatsApp button stays hidden
   offer: "I build websites for small businesses and launch apps for startups.",
   cv: "/resume", // the CV as a page; the PDF is downloadable from there
   cvPdf: "/resume.pdf",

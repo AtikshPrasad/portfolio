@@ -3,6 +3,7 @@ import Link from "next/link";
 import { TitleMorph } from "./title-morph";
 import { cases, type Case } from "@/lib/content";
 import { webp } from "@/lib/webp";
+import { WhatsAppButton } from "./contact";
 import { DemoFrame } from "./demo-frame";
 import { Label, Primary } from "./home";
 import { ThemeSwitch } from "./theme-switch";
@@ -12,7 +13,7 @@ export type CaseLayout = "doc" | "split" | "demo";
 export function Bar() {
   return (
     <div className="flex items-center justify-between gap-4 text-sm text-fg-2">
-      <Link href="/" className="py-1 underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-current">← Atiksh Prasad</Link>
+      <Link href="/" className="tap py-1 underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-current">← Atiksh Prasad</Link>
       <ThemeSwitch style="circle" />
     </div>
   );
@@ -32,7 +33,7 @@ function Facts({ c }: { c: Case }) {
         <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 border-b border-line py-3">
           <dt className="font-mono text-xs leading-6 text-muted">Get it</dt>
           <dd className="flex flex-wrap gap-x-5">
-            {c.links.map((l) => <a key={l.href} href={l.href} className="py-0.5 text-fg underline decoration-accent decoration-2 underline-offset-4 hover:decoration-current">{l.label}</a>)}
+            {c.links.map((l) => <a key={l.href} href={l.href} className="tap py-0.5 text-fg underline decoration-accent decoration-2 underline-offset-4 hover:decoration-current">{l.label}</a>)}
           </dd>
         </div>
       )}
@@ -69,7 +70,7 @@ function Next({ c }: { c: Case }) {
     <div className="mt-20 grid gap-10 border-t border-line pt-10 sm:grid-cols-2">
       <div>
         <p className="text-xl text-fg">Want something like this for your business?</p>
-        <div className="mt-5"><Primary>Email me about it</Primary></div>
+        <div className="mt-5 flex flex-wrap items-center gap-3"><Primary>Email me about it</Primary><WhatsAppButton text={`Hi Atiksh, I saw ${c.name} on your website.\n\nWhat I need: \nWhen I need it by: \n`} /></div>
       </div>
       <Link href={`/work/${n.slug}`} className="group sm:text-right">
         <span className="font-mono text-xs text-muted">Next project</span>

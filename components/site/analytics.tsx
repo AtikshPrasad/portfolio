@@ -42,7 +42,7 @@ function track(e: MouseEvent) {
   if (el) window.gtag?.("event", el.dataset.track ?? "email_click", { page_path: location.pathname });
 }
 
-const button = "rounded-full border border-[var(--line-strong)] px-4 py-2 text-sm text-fg transition-[border-color,transform] duration-150 hover:border-current active:scale-[0.97]";
+const button = "tap rounded-full border border-[var(--line-strong)] px-4 py-2 text-sm text-fg transition-[border-color,transform] duration-150 hover:border-current active:scale-[0.97]";
 
 /** Mounted once in the root layout: the question, and the counting if the answer was yes. */
 export function Analytics() {

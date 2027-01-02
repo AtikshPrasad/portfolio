@@ -12,7 +12,7 @@ export function CopyButton({ big = false }: { big?: boolean }) {
   useEffect(() => { if (!done) return; const t = setTimeout(() => setDone(false), 1800); return () => clearTimeout(t); }, [done]);
   const copy = async () => { try { await navigator.clipboard.writeText(me.email); setDone(true); } catch { /* clipboard blocked: the address is on screen to select */ } };
   return (
-    <button type="button" data-track="email_copy" onClick={copy} className={`group relative inline-grid rounded-full border border-line font-mono text-fg-2 transition-[border-color,color,transform,font-weight] duration-150 hover:border-[var(--line-strong)] hover:text-fg active:scale-[0.97] active:font-semibold ${big ? "px-5 py-2.5 text-sm" : "px-3.5 py-1.5 text-xs"}`}>
+    <button type="button" data-track="email_copy" onClick={copy} className={`tap group inline-grid rounded-full border border-line font-mono text-fg-2 transition-[border-color,color,transform,font-weight] duration-150 hover:border-[var(--line-strong)] hover:text-fg active:scale-[0.97] active:font-semibold ${big ? "px-5 py-2.5 text-sm" : "px-3.5 py-1.5 text-xs"}`}>
       <span aria-live="polite" className="sr-only">{done ? "Email copied" : ""}</span>
       <span aria-hidden={done} className="col-start-1 row-start-1 transition-[opacity,font-variation-settings,letter-spacing] duration-[320ms] ease-in-out" style={{ opacity: done ? 0 : 1, fontVariationSettings: done ? '"wght" 300' : '"wght" 400', letterSpacing: done ? "-0.04em" : "0" }}>Copy email</span>
       <span aria-hidden={!done} className="col-start-1 row-start-1 flex items-center justify-center gap-1.5 text-ok transition-[opacity,font-variation-settings,letter-spacing] duration-[320ms] ease-in-out" style={{ opacity: done ? 1 : 0, fontVariationSettings: done ? '"wght" 400' : '"wght" 300', letterSpacing: done ? "0" : "0.06em" }}>
@@ -23,9 +23,19 @@ export function CopyButton({ big = false }: { big?: boolean }) {
   );
 }
 
+/* Nothing shows until the business number is set in lib/content.ts. */
+export function WhatsAppButton({ text = "Hi Atiksh,\n\nWhat I need: \nWhen I need it by: \n" }: { text?: string }) {
+  if (!me.whatsapp) return null;
+  return (
+    <a href={`https://wa.me/${me.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" data-track="whatsapp_click" className="tap inline-flex items-center rounded-full border border-[var(--line-strong)] px-[19px] py-[9px] text-sm font-medium text-fg transition-[border-color,transform,font-weight] duration-150 hover:border-current active:scale-[0.97] active:font-semibold">
+      WhatsApp me<span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
 export function EmailButton({ href = mail("Project enquiry"), children = "Email me" }: { href?: string; children?: React.ReactNode }) {
   return (
-    <a href={href} className="group inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-[opacity,transform,font-weight] duration-150 hover:opacity-90 active:scale-[0.97] active:font-semibold">
+    <a href={href} className="tap group inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-[opacity,transform,font-weight] duration-150 hover:opacity-90 active:scale-[0.97] active:font-semibold">
       {children}
       <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5" style={{ transitionTimingFunction: ease }}>→</span>
     </a>
@@ -69,7 +79,7 @@ function Brief() {
           const on = n.id === pick.id;
           return (
             <button key={n.id} type="button" role="radio" aria-checked={on} onClick={() => setPick(n)}
-              className={`rounded-full border px-4 py-2 text-sm transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${on ? "border-accent bg-accent/10 text-fg" : "border-line text-fg-2 hover:border-[var(--line-strong)] hover:text-fg"}`}>
+              className={`tap rounded-full border px-4 py-2 text-sm transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${on ? "border-accent bg-accent/10 text-fg" : "border-line text-fg-2 hover:border-[var(--line-strong)] hover:text-fg"}`}>
               {n.label}
             </button>
           );
@@ -80,6 +90,7 @@ function Brief() {
         <EmailButton href={mail(pick.subject, pick.body)}>
           <span key={pick.id} className="animate-[swap_320ms_cubic-bezier(0.65,0,0.35,1)]">Email me about {pick.label.toLowerCase()}</span>
         </EmailButton>
+        <WhatsAppButton text={pick.body} />
         <CopyButton big />
       </div>
       <p className="mt-4 font-mono text-xs text-muted">{me.email}</p>

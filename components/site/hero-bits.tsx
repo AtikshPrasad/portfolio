@@ -40,7 +40,7 @@ export function ProofList() {
         <li key={i.text} className="flex items-baseline gap-3">
           <span aria-hidden className="relative top-[-1px] size-1.5 shrink-0 rounded-full bg-ok" />
           <span>
-            {i.href ? <Link href={i.href} data-vtn data-claim="hero" className="border-b border-[var(--line-strong)] text-fg transition-colors hover:border-current"><TitleMorph name={`t-${i.href.split("/").pop()}`} from="hero" text={i.text} /></Link> : <span className="text-fg">{i.text}</span>}
+            {i.href ? <Link href={i.href} data-vtn data-claim="hero" className="tap border-b border-[var(--line-strong)] text-fg transition-colors hover:border-current"><TitleMorph name={`t-${i.href.split("/").pop()}`} from="hero" text={i.text} /></Link> : <span className="text-fg">{i.text}</span>}
             <span className="text-muted">, {i.key && <span className="text-accent">{i.key}</span>}{i.note}</span>
           </span>
         </li>

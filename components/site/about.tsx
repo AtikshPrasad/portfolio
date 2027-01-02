@@ -10,7 +10,7 @@ function Elsewhere({ className = "" }: { className?: string }) {
   return (
     <p className={`flex gap-5 text-sm ${className}`}>
       {links.map((l) => (
-        <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="text-fg underline decoration-[var(--line-strong)] underline-offset-4 transition-colors hover:decoration-current">
+        <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="tap text-fg underline decoration-[var(--line-strong)] underline-offset-4 transition-colors hover:decoration-current">
           {l.label}<span className="sr-only"> (opens in a new tab)</span>
         </a>
       ))}

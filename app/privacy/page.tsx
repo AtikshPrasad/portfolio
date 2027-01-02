@@ -18,7 +18,7 @@ export default function Privacy() {
         <div className="mt-10 grid max-w-[65ch] gap-10 text-lg leading-relaxed text-fg-2">
           <section>
             <h2 className="text-xl text-fg">Google Analytics, only if you allow it</h2>
-            <p className="mt-3">If you say yes, Google Analytics sets cookies and tells me which pages are visited, roughly where visitors are, what device they use, and whether they click my email, my CV or a project link. I use it to see whether this site is useful. Advertising features are off.</p>
+            <p className="mt-3">If you say yes, Google Analytics sets cookies and tells me which pages are visited, roughly where visitors are, what device they use, and whether they click my email, {me.whatsapp && "my WhatsApp button, "}my CV or a project link. I use it to see whether this site is useful. Advertising features are off.</p>
             <p className="mt-3">If you say no, or don&apos;t answer, nothing is sent to Google. Google explains <a className={a} href="https://policies.google.com/technologies/partner-sites">how it uses this data</a>.</p>
             <AnalyticsSetting />
           </section>
@@ -28,10 +28,10 @@ export default function Privacy() {
           </section>
           <section>
             <h2 className="text-xl text-fg">Hosting and email</h2>
-            <p className="mt-3">Cloudflare hosts this site and handles basic connection details, such as your IP address, to deliver and protect it. There are no forms here. If you email me, your message goes to my Gmail inbox.</p>
+            <p className="mt-3">Cloudflare hosts this site and handles basic connection details, such as your IP address, to deliver and protect it. There are no forms here. If you email me, your message goes to my Gmail inbox.{me.whatsapp && " If you message me on WhatsApp, WhatsApp handles that chat under its own privacy policy."}</p>
             <p className="mt-3">Questions: <a className={a} href={`mailto:${me.email}`}>{me.email}</a></p>
           </section>
-          <p className="font-mono text-xs text-muted">Updated 29 December 2026</p>
+          <p className="font-mono text-xs text-muted">Updated 2 January 2027</p>
         </div>
       </div>
       <Footer kind="wordmark" />

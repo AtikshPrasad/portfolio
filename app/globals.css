@@ -40,6 +40,14 @@
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* Touch screens: a link or button can be pressed anywhere in a 44 px area around it, while it looks the same. */
+@utility tap {
+  position: relative;
+  @media (any-pointer: coarse) {
+    &::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+  }
+}
+
 /* Option 3: the name shows only inside the light the pointer carries. */
 .spot { mask-image: radial-gradient(circle 22rem at var(--x, 50%) var(--y, 45%), #000 0%, #000 35%, transparent 100%); }
 @media (prefers-reduced-motion: reduce) { .spot { mask-image: none; } }

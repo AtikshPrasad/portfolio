@@ -8,7 +8,7 @@ import { About, type AboutKind } from "./about";
 import { Cursor, type CursorKind } from "./cursor";
 import { Moment, type MomentKind } from "./moments";
 import { Footer, type FooterKind } from "./footer";
-import { ContactSection, CopyButton, EmailButton, type ContactKind } from "./contact";
+import { ContactSection, CopyButton, EmailButton, WhatsAppButton, type ContactKind } from "./contact";
 import { Skills, type SkillsKind } from "./skills";
 import { SectionMotion, type SectionMotionKind } from "./section-motion";
 import { PanelLight, ProofList, RollingOffer, Statement } from "./hero-bits";
@@ -31,7 +31,7 @@ export function TopRow({ extra }: { extra?: React.ReactNode }) {
       <span>{me.role}</span>
       <span className="flex items-center gap-5">
         {extra}
-        <Link href={me.cv} className="-mx-1 px-1 py-1 underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-current">CV</Link>
+        <Link href={me.cv} className="tap -mx-1 px-1 py-1 underline decoration-[var(--line-strong)] underline-offset-4 hover:decoration-current">CV</Link>
         <span className="hidden items-center gap-2 sm:flex"><span className="size-2 rounded-full bg-ok" />Available</span>
         <ThemeSwitch style="circle" />
       </span>
@@ -70,7 +70,7 @@ export function Home({ nav = "none", hero = "plain", cursor, scroll, about, skil
           <KineticName as="h1" className="text-[clamp(3rem,7vw,7rem)]" />
           {hero === "roll" ? <RollingOffer /> : hero === "statement" || hero === "lead" ? <Statement /> : <p data-reveal className="mt-6 max-w-md text-xl leading-snug text-fg">{me.offer}</p>}
           <div data-reveal className="mt-8 flex flex-wrap items-center gap-5">
-            {contact ? <><EmailButton /><CopyButton /></> : <><Primary /><CopyEmail /></>}
+            {contact ? <><EmailButton /><WhatsAppButton /><CopyButton /></> : <><Primary /><CopyEmail /></>}
           </div>
           {(hero === "proof" || hero === "lead") && <ProofList />}
           {nav === "panel" && <PanelNav />}

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("the journey lights its stops as you scroll, and shows them all under reduced motion", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("introSeen", "1"));
@@ -14,11 +14,52 @@ test("the journey lights its stops as you scroll, and shows them all under reduc
   await expect.poll(lit).toBe(5);
 });
 
-test("the self-measure card shows real numbers", async ({ page }) => {
-  await page.goto("/");
+const measured = (page: Page) => {
   const card = page.getByText("Measured just now, in your browser").locator("..");
-  await card.scrollIntoViewIfNeeded();
-  await expect(card.locator("dd").nth(4)).not.toHaveText(/^–/, { timeout: 5000 }); // downloaded KB
+  return Object.fromEntries(["Largest paint", "Layout shift", "Downloaded"].map((k) => [k, card.locator("dl > div", { hasText: k })]));
+};
+
+test("the measured box shows what the browser measured", async ({ page }) => {
+  await page.goto("/");
+  const m = measured(page);
+  await expect(m["Downloaded"]).toContainText("What this site sent to load the page");
+  const lcp = await page.evaluate(() => new Promise<number>((ok) => new PerformanceObserver((l) => ok(l.getEntries().at(-1)!.startTime)).observe({ type: "largest-contentful-paint", buffered: true })));
+  await expect(m["Largest paint"]).toContainText(`${(lcp / 1000).toFixed(2)}s`);
+  await expect(m["Layout shift"]).toContainText(/0\.\d{3}/);
+});
+
+test("the measured box discards a paint timed in a background tab", async ({ page }) => {
+  // Playwright always reports a visible page, so the hidden start is stubbed
+  await page.addInitScript(() => Object.defineProperty(document, "hidden", { get: () => true }));
+  await page.goto("/");
+  const m = measured(page);
+  await expect(m["Largest paint"]).toHaveText("Largest paintNot measuredThe tab was in the background");
+  await expect(m["Downloaded"]).toContainText("KB");
+});
+
+test("the measured box keeps a paint from before the tab was hidden", async ({ page }) => {
+  await page.goto("/");
+  await expect(measured(page)["Largest paint"]).toContainText(/\d\.\d{2}s/);
+  expect(await page.evaluate(() => { document.dispatchEvent(new Event("visibilitychange")); return window.hiddenAt! > 0; })).toBe(true);
+  await expect(measured(page)["Largest paint"]).toContainText(/\d\.\d{2}s/);
+});
+
+test("the measured box never shows another page's numbers", async ({ page }) => {
+  await page.goto("/privacy");
+  await page.getByRole("link", { name: "← Atiksh Prasad" }).click();
+  for (const k of ["Largest paint", "Layout shift"]) await expect(measured(page)[k]).toHaveText(`${k}Not measuredYou came from another page here`);
+});
+
+test("the measured box says so when the browser can't measure", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(PerformanceObserver, "supportedEntryTypes", { get: () => ["navigation", "resource"] }));
+  await page.goto("/");
+  for (const k of ["Largest paint", "Layout shift"]) await expect(measured(page)[k]).toHaveText(`${k}Not measuredYour browser doesn't report this`);
+});
+
+test("the measured box explains a small download on a repeat visit", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+  await page.reload();
+  await expect(measured(page)["Downloaded"]).toContainText("Most files were already saved on your device");
 });
 
 test("contact: picking what you need changes the email's subject", async ({ page }) => {

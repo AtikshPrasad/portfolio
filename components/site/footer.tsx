@@ -5,7 +5,7 @@ import { BackToTop } from "./back-to-top";
 
 export type FooterKind = "line" | "signoff" | "wordmark";
 
-const ext = "-mx-1 px-1 py-1 text-fg-2 underline decoration-[var(--line-strong)] underline-offset-4 transition-colors hover:text-fg hover:decoration-current";
+const ext = "tap -mx-1 px-1 py-1 text-fg-2 underline decoration-[var(--line-strong)] underline-offset-4 transition-colors hover:text-fg hover:decoration-current";
 function Links() {
   return (
     <>
@@ -41,7 +41,7 @@ export function Footer({ kind }: { kind: FooterKind }) {
     );
   return (
     <footer className="@container overflow-hidden border-t border-line px-6 pt-10 sm:px-12">
-      <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-5 text-sm">
         <span className="flex gap-5"><Links /></span>
         <Top />
       </div>

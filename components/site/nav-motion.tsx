@@ -106,6 +106,8 @@ export function Island() {
 
   return (
     <div ref={ref} className="pointer-events-none sticky top-5 z-30 flex h-0 justify-center">
+      {/* The pill clips its own edges, so its 44 px touch area (see .tap) sits behind it. */}
+      {!open && <span aria-hidden onClick={() => setOpen(true)} className="pointer-events-auto absolute -top-1 left-1/2 hidden h-[46px] w-44 -translate-x-1/2 any-pointer-coarse:block" />}
       <motion.nav
         layout={!reduce}
         aria-label="Sections"
@@ -149,15 +151,15 @@ export function Island() {
               <ul>
                 {sections.map((s, i) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} onClick={(e) => { e.preventDefault(); setOpen(false); go(ref.current, s.id); }} className={`flex items-center justify-between rounded-xl px-3 py-2.5 transition-colors duration-150 hover:bg-[var(--accent-soft)] ${active === i ? "text-fg" : "text-fg-2"}`}>
+                    <a href={`#${s.id}`} onClick={(e) => { e.preventDefault(); setOpen(false); go(ref.current, s.id); }} className={`flex items-center justify-between rounded-xl px-3 py-3 transition-colors duration-150 hover:bg-[var(--accent-soft)] ${active === i ? "text-fg" : "text-fg-2"}`}>
                       {s.label}<span className="font-mono text-[11px] text-muted">0{i + 1}</span>
                     </a>
                   </li>
                 ))}
               </ul>
               <div className="mt-1 flex items-center gap-2 border-t border-line px-1 pt-2">
-                <a href={`mailto:${me.email}?subject=${encodeURIComponent("Project enquiry")}`} className="flex-1 rounded-full bg-fg px-4 py-2 text-center font-medium text-bg transition-opacity duration-200 hover:opacity-90">Email me</a>
-                <Link href={me.cv} className="rounded-full px-4 py-2 text-fg-2 hover:text-fg">CV</Link>
+                <a href={`mailto:${me.email}?subject=${encodeURIComponent("Project enquiry")}`} className="tap flex-1 rounded-full bg-fg px-4 py-2 text-center font-medium text-bg transition-opacity duration-200 hover:opacity-90">Email me</a>
+                <Link href={me.cv} className="tap rounded-full px-4 py-2 text-fg-2 hover:text-fg">CV</Link>
               </div>
             </motion.div>
           )}

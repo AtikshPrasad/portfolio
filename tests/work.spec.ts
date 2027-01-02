@@ -14,6 +14,15 @@ for (const [slug, name] of [["bvconnect", "BVConnect"], ["global-trade-exchange"
   });
 }
 
+test("the trade demo uses this site's own fonts and asks nobody else", async ({ page }) => {
+  const outside: string[] = [];
+  page.on("request", (r) => { if (!/^(http:\/\/localhost:3201|data:|blob:)/.test(r.url())) outside.push(r.url()); });
+  await page.goto("/demos/global-trade-exchange/");
+  await page.waitForLoadState("networkidle");
+  expect(await page.evaluate(async () => { await document.fonts.ready; return ["Bricolage Grotesque", "IBM Plex Sans"].map((f) => [...document.fonts].some((x) => x.family.includes(f) && x.status === "loaded")); })).toEqual([true, true]);
+  expect(outside).toEqual([]);
+});
+
 test("the live demo loads only when asked", async ({ page }) => {
   await page.goto("/work/orbit");
   await expect(page.locator("iframe")).toHaveCount(0);

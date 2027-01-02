@@ -118,67 +118,71 @@ export function Stack() {
 }
 
 /* ---------- Option 3: the page measures itself, on your device ---------- */
-type Vitals = { lcp?: number; cls: number; kb?: number; ms?: number };
+type Vitals = { lcp?: number; cls?: number; kb?: number; cached?: boolean; hidden?: boolean; via?: boolean };
 
 function useVitals() {
-  const [v, setV] = useState<Vitals>({ cls: 0 });
+  const [v, setV] = useState<Vitals>({});
   useEffect(() => {
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const obs: PerformanceObserver[] = [];
     const watch = (type: string, f: (es: PerformanceEntryList) => void) => {
-      try { const o = new PerformanceObserver((l) => f(l.getEntries())); o.observe({ type, buffered: true } as PerformanceObserverInit); obs.push(o); } catch { /* not supported: that number just stays blank */ }
+      if (!PerformanceObserver.supportedEntryTypes?.includes(type)) return false;
+      const o = new PerformanceObserver((l) => f(l.getEntries())); o.observe({ type, buffered: true }); obs.push(o);
+      return true;
     };
-    watch("largest-contentful-paint", (es) => setV((x) => ({ ...x, lcp: es[es.length - 1].startTime })));
-    watch("layout-shift", (es) => setV((x) => ({ ...x, cls: x.cls + es.reduce((s, e) => s + ((e as unknown as { hadRecentInput: boolean; value: number }).hadRecentInput ? 0 : (e as unknown as { value: number }).value), 0) })));
+    // The browser times the first page of a visit only. Reached through a link from another page here, those numbers belong to that page.
+    const here = !nav || new URL(nav.name).pathname === location.pathname;
+    if (!here) setV({ via: true });
+    else {
+      // The paint clock also runs while a tab is hidden, so a paint after that says nothing about speed (window.hiddenAt: boot script in layout.tsx).
+      watch("largest-contentful-paint", (es) => {
+        const seen = es.filter((e) => e.startTime < (window.hiddenAt ?? Infinity));
+        setV((x) => ({ ...x, ...(seen.length ? { lcp: seen[seen.length - 1].startTime } : { hidden: true }) }));
+      });
+      if (watch("layout-shift", (es) => setV((x) => ({ ...x, cls: (x.cls ?? 0) + es.reduce((s, e) => s + ((e as unknown as { hadRecentInput: boolean }).hadRecentInput ? 0 : (e as unknown as { value: number }).value), 0) })))) setV((x) => ({ ...x, cls: x.cls ?? 0 })); // supported and silent means nothing moved
+    }
     const done = () => {
-      const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-      const bytes = performance.getEntriesByType("resource").reduce((s, r) => s + ((r as PerformanceResourceTiming).transferSize || 0), nav?.transferSize ?? 0);
-      setV((x) => ({ ...x, kb: bytes / 1024, ms: nav ? nav.loadEventEnd || nav.domContentLoadedEventEnd : undefined }));
+      const files = [...(nav ? [nav] : []), ...(performance.getEntriesByType("resource") as PerformanceResourceTiming[])];
+      const sent = files.reduce((s, f) => s + (f.transferSize || 0), 0);
+      const saved = files.filter((f) => !f.encodedBodySize || f.encodedBodySize > f.transferSize).length; // answered without sending the file: the browser already had it
+      setV((x) => ({ ...x, kb: sent ? sent / 1024 : undefined, cached: saved > files.length / 2 }));
     };
-    if (document.readyState === "complete") setTimeout(done, 0); else addEventListener("load", () => setTimeout(done, 0), { once: true });
-    return () => obs.forEach((o) => o.disconnect());
+    const later = () => setTimeout(done, 0);
+    if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
+    return () => { obs.forEach((o) => o.disconnect()); removeEventListener("load", later); };
   }, []);
   return v;
-}
-
-function Count({ to, digits = 0, go }: { to?: number; digits?: number; go: boolean }) {
-  const reduce = useReducedMotion();
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (to === undefined || !go) return;
-    if (reduce) { setN(to); return; }
-    let raf = 0; const t0 = performance.now();
-    const tick = (t: number) => { const k = Math.min(1, (t - t0) / 900); setN(to * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(tick); };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [to, go, reduce]);
-  const k = to ? Math.min(1, n / to) : 1; // the number gains weight as it climbs (Step 16)
-  return <span className="tabular-nums" style={{ fontVariationSettings: `"wght" ${Math.round(300 + 300 * k)}` }}>{to === undefined ? "–" : n.toFixed(digits)}</span>;
 }
 
 export function Measure() {
   const v = useVitals();
   const ref = useRef<HTMLDivElement>(null);
   const go = useInView(ref, { once: true });
+  const unsupported = "Your browser doesn't report this", via = "You came from another page here";
   const rows = [
-    { k: "Largest paint", val: v.lcp && v.lcp / 1000, unit: "s", digits: 2, good: 2.5, note: "Google counts under 2.5 s as good" },
-    { k: "Layout shift", val: v.cls, unit: "", digits: 3, good: 0.1, note: "Under 0.1 is good: nothing jumped" },
-    { k: "Downloaded", val: v.kb, unit: "KB", digits: 0, good: 1600, note: "Everything this visit needed" },
+    { k: "Largest paint", val: v.lcp && v.lcp / 1000, unit: "s", digits: 2, good: 2.5, note: "Google counts under 2.5 s as good", why: v.via ? via : v.hidden ? "The tab was in the background" : unsupported },
+    { k: "Layout shift", val: v.cls, unit: "", digits: 3, good: 0.1, note: "Under 0.1 is good: nothing jumped", why: v.via ? via : unsupported },
+    { k: "Downloaded", val: v.kb, unit: "KB", digits: v.kb && v.kb < 10 ? 1 : 0, good: 1600, note: v.cached ? "Most files were already saved on your device" : "What this site sent to load the page", why: unsupported },
   ];
   return (
     <div ref={ref} className="mt-10 max-w-xl rounded-xl border border-line p-6">
       <p className="font-mono text-xs text-muted">Measured just now, in your browser</p>
       <p className="mt-2 text-lg text-fg">This is the website I&apos;d build for you. Here&apos;s how it did on your device:</p>
       <dl className="mt-6 grid gap-6 sm:grid-cols-3">
-        {rows.map((r) => {
-          const ok = r.val !== undefined && r.val <= r.good;
-          return (
-            <div key={r.k}>
-              <dt className="font-mono text-xs text-muted">{r.k}</dt>
-              <dd className="mt-1 font-kinetic text-4xl font-semibold text-fg"><Count to={r.val} digits={r.digits} go={go} /><span className="ml-1 text-base font-normal text-muted">{r.unit}</span></dd>
-              <dd className="mt-1 flex items-center gap-1.5 text-xs text-muted">{r.val !== undefined && <span className={`size-1.5 rounded-full ${ok ? "bg-ok" : "bg-[var(--line-strong)]"}`} />}{r.note}</dd>
-            </div>
-          );
-        })}
+        {rows.map((r) => (
+          <div key={r.k}>
+            <dt className="font-mono text-xs text-muted">{r.k}</dt>
+            {r.val === undefined ? (
+              <><dd className="mt-1 text-base leading-10 text-fg-2">Not measured</dd><dd className="mt-1 text-xs text-muted">{r.why}</dd></>
+            ) : (
+              <>
+                {/* The number gains weight as it arrives (Step 16); it never shows a value that wasn't measured on the way. */}
+                <dd className="mt-1 font-kinetic text-4xl font-semibold text-fg"><span className={`inline-block tabular-nums ${go ? "motion-safe:animate-[settle_820ms_var(--ease-in-out)]" : ""}`}>{r.val.toFixed(r.digits)}</span><span className="ml-1 text-base font-normal text-muted">{r.unit}</span></dd>
+                <dd className="mt-1 flex items-center gap-1.5 text-xs text-muted"><span className={`size-1.5 shrink-0 rounded-full ${r.val <= r.good ? "bg-ok" : "bg-[var(--line-strong)]"}`} />{r.note}</dd>
+              </>
+            )}
+          </div>
+        ))}
       </dl>
     </div>
   );
