@@ -21,3 +21,6 @@ next-env.d.ts
 /concepts_brief.md
 /docs/launch
 /docs/handoff
+
+# separate project with its own repository
+/storefront
